@@ -1,0 +1,90 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>مسجّل الشاشة</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="recorder.css">
+</head>
+<body>
+  <div class="wrap">
+    <header class="top">
+      <div class="logo"><img src="icons/logo.svg" alt=""></div>
+      <h1>مسجّل الشاشة</h1>
+    </header>
+
+    <!-- Preparing -->
+    <section id="view-prepare" class="card center">
+      <div class="spinner"></div>
+      <h2>جاري التحضير…</h2>
+      <p id="prepStep" class="muted"></p>
+      <button id="gestureBtn" class="btn btn-primary" hidden>متابعة</button>
+    </section>
+
+    <!-- Live -->
+    <section id="view-live" class="card" hidden>
+      <div class="live-head">
+        <div class="status" id="statusPill"><span class="pulse"></span><span id="statusLabel">جاري التسجيل</span></div>
+        <div class="timer" id="timer">00:00</div>
+      </div>
+      <div class="preview"><video id="preview" muted autoplay playsinline></video></div>
+      <div class="chips" id="chips"></div>
+      <div class="meter-row" id="meterRow" hidden>
+        <span>الميكروفون</span>
+        <div class="meter"><div id="meterFill"></div></div>
+      </div>
+      <div class="stats">
+        <div><span>الحجم حتى الآن</span><b id="liveSize">0 KB</b></div>
+        <div><span>متوسط معدل البت الفعلي</span><b id="liveBitrate">—</b></div>
+      </div>
+      <ul id="warnings" class="warnings"></ul>
+      <div class="actions">
+        <button id="pauseBtn" class="btn">إيقاف مؤقت</button>
+        <button id="stopBtn" class="btn btn-stop">إنهاء وحفظ</button>
+        <button id="cancelBtn" class="btn btn-ghost">إلغاء وحذف</button>
+      </div>
+      <p class="muted small" id="liveHint"></p>
+      <p class="muted small">لا تغلق هذا التبويب حتى تنتهي.</p>
+    </section>
+
+    <!-- Saving -->
+    <section id="view-saving" class="card center" hidden>
+      <div class="spinner"></div>
+      <h2>جاري تجهيز الفيديو…</h2>
+    </section>
+
+    <!-- Done -->
+    <section id="view-done" class="card" hidden>
+      <h2 class="done-title"><span class="check">✓</span> تم التسجيل بنجاح</h2>
+      <div class="preview result"><video id="result" controls playsinline></video></div>
+      <div class="stats four">
+        <div><span>المدة</span><b id="dDuration"></b></div>
+        <div><span>الحجم</span><b id="dSize"></b></div>
+        <div><span>الصيغة</span><b id="dFormat"></b></div>
+        <div><span>الدقة</span><b id="dRes"></b></div>
+      </div>
+      <p class="muted small file" id="dFile"></p>
+      <div class="actions">
+        <button id="downloadBtn" class="btn btn-primary">تنزيل الفيديو</button>
+        <button id="saveAsBtn" class="btn">حفظ باسم…</button>
+        <button id="showBtn" class="btn" hidden>إظهار في المجلد</button>
+        <button id="closeBtn" class="btn btn-ghost">إغلاق</button>
+      </div>
+      <p id="doneNote" class="note"></p>
+    </section>
+
+    <!-- Error -->
+    <section id="view-error" class="card center" hidden>
+      <div class="err-icon">!</div>
+      <h2>تعذّر التسجيل</h2>
+      <p id="errorMsg" class="muted"></p>
+      <button id="errCloseBtn" class="btn">إغلاق</button>
+    </section>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="audio-chain.js"></script>
+  <script src="webm-duration.js"></script>
+  <script src="recorder.js"></script>
+</body>
+</html>

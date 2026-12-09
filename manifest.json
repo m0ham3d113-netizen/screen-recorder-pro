@@ -1,0 +1,59 @@
+{
+  "manifest_version": 3,
+  "name": "مسجّل الشاشة الاحترافي",
+  "short_name": "Screen Recorder Pro",
+  "version": "1.0.0",
+  "description": "سجّل التبويب أو الشاشة كاملة أو أي نافذة بجودة عالية وحجم صغير، مع تصفية ضوضاء الميكروفون ومؤشر ماوس أسود واضح.",
+  "minimum_chrome_version": "116",
+  "icons": {
+    "16": "icons/icon16.png",
+    "32": "icons/icon32.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  },
+  "action": {
+    "default_popup": "popup.html",
+    "default_title": "مسجّل الشاشة",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "32": "icons/icon32.png",
+      "48": "icons/icon48.png"
+    }
+  },
+  "background": {
+    "service_worker": "background.js"
+  },
+  "permissions": [
+    "tabCapture",
+    "desktopCapture",
+    "activeTab",
+    "storage",
+    "downloads",
+    "scripting"
+  ],
+  "host_permissions": ["<all_urls>"],
+  "content_scripts": [
+    {
+      "matches": ["<all_urls>"],
+      "js": ["content.js"],
+      "run_at": "document_start",
+      "all_frames": true,
+      "match_about_blank": true
+    }
+  ],
+  "commands": {
+    "stop-now": {
+      "suggested_key": { "default": "Ctrl+Shift+9" },
+      "description": "إنهاء التسجيل وحفظه (يعمل من أي مكان)",
+      "global": true
+    },
+    "start-stop": {
+      "suggested_key": { "default": "Ctrl+Shift+8" },
+      "description": "بدء / إنهاء التسجيل"
+    },
+    "pause-resume": {
+      "suggested_key": { "default": "Ctrl+Shift+7" },
+      "description": "إيقاف مؤقت / استئناف التسجيل"
+    }
+  }
+}

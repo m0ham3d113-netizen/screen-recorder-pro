@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>ضبط وتجربة الميكروفون</title>
+  <link rel="icon" href="icons/logo.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="recorder.css">
+  <link rel="stylesheet" href="mic-test.css">
+</head>
+<body>
+  <div class="wrap narrow">
+    <header class="top">
+      <div class="logo"><img src="icons/logo.svg" alt=""></div>
+      <h1>ضبط وتجربة الميكروفون</h1>
+    </header>
+
+    <section class="card">
+      <p class="live-note" id="recNote" hidden>يوجد تسجيل جارٍ الآن — تغييرات المستوى والبيز والحدة تُطبَّق عليه فوراً.</p>
+
+      <div class="mt-row">
+        <label for="device">الميكروفون</label>
+        <select id="device"><option value="default">الميكروفون الافتراضي</option></select>
+      </div>
+      <p class="muted mic-status" id="status"></p>
+      <div class="err" id="err" hidden></div>
+
+      <!-- Level meter -->
+      <div class="big-meter">
+        <div class="zone" title="المنطقة المثالية للكلام"></div>
+        <div id="mFill"></div>
+        <div id="mPeak"></div>
+      </div>
+      <div class="meter-legend">
+        <span>-60 dB</span>
+        <span class="level-hint" id="levelHint">تكلّم لرؤية المستوى</span>
+        <span>0 dB</span>
+      </div>
+      <p class="muted tiny">المنطقة الخضراء هي المستوى المثالي للكلام. إذا ظهر «تشويش» خفّض مستوى الصوت.</p>
+
+      <!-- Presets -->
+      <h3>قوالب جاهزة</h3>
+      <div class="presets" id="presets">
+        <button data-preset="natural"><b>طبيعي</b><small>بدون تغيير</small></button>
+        <button data-preset="warm"><b>دافئ</b><small>بيز أكثر</small></button>
+        <button data-preset="radio"><b>إذاعي</b><small>بيز + وضوح</small></button>
+        <button data-preset="clear"><b>واضح</b><small>حدة أكثر</small></button>
+      </div>
+
+      <!-- Sliders -->
+      <div class="slider">
+        <div class="sl-head"><label for="gain">مستوى الصوت</label><output id="vGain"></output></div>
+        <input type="range" id="gain" min="25" max="300" step="5">
+        <div class="sl-scale"><span>منخفض</span><span>عالٍ</span></div>
+      </div>
+      <div class="slider">
+        <div class="sl-head"><label for="bass">البيز (الطبقات المنخفضة)</label><output id="vBass"></output></div>
+        <input type="range" id="bass" min="-6" max="12" step="1">
+        <div class="sl-scale"><span>أقل</span><span>أكثر عمقاً</span></div>
+      </div>
+      <div class="slider">
+        <div class="sl-head"><label for="treble">الحدة (الوضوح)</label><output id="vTreble"></output></div>
+        <input type="range" id="treble" min="-6" max="9" step="1">
+        <div class="sl-scale"><span>أنعم</span><span>أوضح</span></div>
+      </div>
+
+      <div class="mt-row seg-row">
+        <label>تصفية الضوضاء</label>
+        <div class="seg" id="nr">
+          <button data-value="off">إيقاف</button>
+          <button data-value="standard">عادية</button>
+          <button data-value="strong">قوية</button>
+        </div>
+      </div>
+      <label class="switch-row">
+        <span class="txt"><b>رفع جودة الصوت</b><small>معادل + ضاغط + محدد لصوت واضح بمستوى ثابت</small></span>
+        <input type="checkbox" id="enhance"><span class="switch"></span>
+      </label>
+      <label class="switch-row">
+        <span class="txt"><b>ضبط تلقائي للمستوى</b><small>أوقفه إذا أردت التحكم الكامل بمستوى الصوت يدوياً</small></span>
+        <input type="checkbox" id="autoGain"><span class="switch"></span>
+      </label>
+
+      <!-- Test -->
+      <div class="test-box">
+        <h3>تجربة الصوت</h3>
+        <p class="muted tiny">سجّل 5 ثوانٍ من كلامك ثم استمع للنتيجة، وقارنها بالصوت قبل المعالجة.</p>
+        <button id="testBtn" class="btn btn-primary test-btn">● سجّل تجربة 5 ثوانٍ</button>
+        <div class="progress"><div id="testProg"></div></div>
+        <div class="ab">
+          <button id="playAfter" class="btn" disabled>▶ بعد المعالجة</button>
+          <button id="playBefore" class="btn" disabled>▶ قبل المعالجة</button>
+        </div>
+        <label class="switch-row monitor-row">
+          <span class="txt"><b>اسمع صوتك مباشرة</b><small>استخدم سماعات الرأس لتجنب الصفير</small></span>
+          <input type="checkbox" id="monitor"><span class="switch"></span>
+        </label>
+      </div>
+
+      <div class="footer-row">
+        <button id="resetBtn" class="btn btn-ghost">إعادة الضبط</button>
+        <span class="saved">✓ تُحفظ الإعدادات تلقائياً وتُستخدم في التسجيل</span>
+      </div>
+    </section>
+  </div>
+
+  <script src="common.js"></script>
+  <script src="audio-chain.js"></script>
+  <script src="mic-test.js"></script>
+</body>
+</html>

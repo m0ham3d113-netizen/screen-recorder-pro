@@ -1,0 +1,176 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <title>مسجّل الشاشة</title>
+  <link rel="stylesheet" href="popup.css">
+</head>
+<body>
+  <header class="top">
+    <div class="logo"><img src="icons/logo.svg" alt=""></div>
+    <div>
+      <h1>مسجّل الشاشة</h1>
+      <p>جودة عالية · حجم صغير · صوت نقي</p>
+    </div>
+  </header>
+
+  <!-- ============ Settings ============ -->
+  <main id="setup">
+    <section>
+      <h2>مصدر التسجيل</h2>
+      <div class="tiles" data-setting="source">
+        <button data-value="tab">
+          <svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M6.5 6.5h.01M9.5 6.5h.01"/></svg>
+          <span>التبويب الحالي</span>
+        </button>
+        <button data-value="screen">
+          <svg viewBox="0 0 24 24"><rect x="2.5" y="3.5" width="19" height="13" rx="2"/><path d="M8 20.5h8M12 16.5v4"/></svg>
+          <span>الشاشة كاملة</span>
+        </button>
+        <button data-value="window">
+          <svg viewBox="0 0 24 24"><rect x="3" y="8" width="14" height="12" rx="2"/><path d="M7 8V6a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2h-2"/></svg>
+          <span>نافذة برنامج</span>
+        </button>
+        <button data-value="pick">
+          <svg viewBox="0 0 24 24"><rect x="3" y="3" width="8" height="8" rx="1.5"/><rect x="13" y="3" width="8" height="8" rx="1.5"/><rect x="3" y="13" width="8" height="8" rx="1.5"/><rect x="13" y="13" width="8" height="8" rx="1.5"/></svg>
+          <span>تبويب آخر</span>
+        </button>
+      </div>
+      <p class="hint" id="sourceHint"></p>
+    </section>
+
+    <section>
+      <h2>جودة الفيديو</h2>
+      <div class="row">
+        <span class="label">الدقة</span>
+        <div class="seg" data-setting="resolution">
+          <button data-value="720">720p</button>
+          <button data-value="1080">1080p</button>
+          <button data-value="1440">1440p</button>
+          <button data-value="2160">4K</button>
+          <button data-value="native">أصلية</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">إطار/ثانية</span>
+        <div class="seg" data-setting="fps">
+          <button data-value="24">24</button>
+          <button data-value="30">30</button>
+          <button data-value="60">60</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">الحجم</span>
+        <div class="seg" data-setting="sizePreset">
+          <button data-value="small">صغير جداً</button>
+          <button data-value="balanced">متوازن</button>
+          <button data-value="high">أعلى جودة</button>
+        </div>
+      </div>
+      <div class="row">
+        <span class="label">الصيغة</span>
+        <select id="format" data-setting="format"></select>
+      </div>
+      <p class="hint" id="formatNote"></p>
+      <div class="estimate">
+        <b>الحد الأقصى ≈ <bdi dir="ltr" id="estMB" class="ltr"></bdi> ميغابايت للدقيقة · <bdi dir="ltr" id="estRate" class="ltr"></bdi></b>
+        <small>المحتوى الثابت (شرح، نصوص، عروض) يأخذ مساحة أقل بكثير من هذا الحد.</small>
+      </div>
+    </section>
+
+    <section>
+      <h2>الصوت</h2>
+      <label class="switch-row" id="sysAudioRow">
+        <span class="txt"><b>صوت النظام / التبويب</b><small id="sysAudioHint">صوت الفيديوهات والبرامج</small></span>
+        <input type="checkbox" data-setting="systemAudio"><span class="switch"></span>
+      </label>
+      <label class="switch-row">
+        <span class="txt"><b>الميكروفون</b><small>تسجيل صوتك مع الشاشة</small></span>
+        <input type="checkbox" data-setting="mic"><span class="switch"></span>
+      </label>
+      <div id="micOptions" class="sub">
+        <div class="row">
+          <span class="label">الجهاز</span>
+          <select id="micDevice" data-setting="micDeviceId"></select>
+        </div>
+        <div class="row">
+          <span class="label">تصفية الضوضاء</span>
+          <div class="seg" data-setting="noiseReduction">
+            <button data-value="off">إيقاف</button>
+            <button data-value="standard">عادية</button>
+            <button data-value="strong">قوية</button>
+          </div>
+        </div>
+        <label class="switch-row">
+          <span class="txt"><b>رفع جودة الصوت</b><small>معادل صوت + ضاغط + محدد: صوت أوضح ومستوى ثابت</small></span>
+          <input type="checkbox" data-setting="voiceEnhance"><span class="switch"></span>
+        </label>
+        <div class="tune">
+          <div class="tune-sum">
+            <b>المستوى <bdi dir="ltr" class="ltr" id="sumGain"></bdi></b>
+            <span>البيز <bdi dir="ltr" class="ltr" id="sumBass"></bdi> · الحدة <bdi dir="ltr" class="ltr" id="sumTreble"></bdi></span>
+          </div>
+          <button id="micTestBtn" class="btn btn-glass tune-btn">ضبط وتجربة الصوت</button>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>الماوس والعرض</h2>
+      <label class="switch-row">
+        <span class="txt"><b>مؤشر ماوس أسود واضح</b><small>أسود بحدود بيضاء — يظهر بوضوح على أي خلفية</small></span>
+        <input type="checkbox" data-setting="blackCursor"><span class="switch"></span>
+      </label>
+      <label class="switch-row">
+        <span class="txt"><b>إظهار النقرات</b><small>دائرة صفراء مكان كل نقرة</small></span>
+        <input type="checkbox" data-setting="clickHighlight"><span class="switch"></span>
+      </label>
+      <label class="switch-row">
+        <span class="txt"><b>عدّ تنازلي 3 ثوانٍ</b><small>قبل بدء التسجيل</small></span>
+        <input type="checkbox" data-setting="countdown"><span class="switch"></span>
+      </label>
+      <p class="hint">المؤشر الأسود يعمل داخل صفحات كروم. لسطح المكتب والبرامج الأخرى: إعدادات ويندوز ← إمكانية الوصول ← مؤشر الماوس واللمس ← اختر النمط الأسود وكبّر الحجم.</p>
+    </section>
+
+    <section>
+      <h2>الحفظ</h2>
+      <label class="switch-row">
+        <span class="txt"><b>تنزيل تلقائي عند الانتهاء</b><small>في مجلد التنزيلات ← Screen Recordings</small></span>
+        <input type="checkbox" data-setting="autoDownload"><span class="switch"></span>
+      </label>
+      <label class="switch-row">
+        <span class="txt"><b>اسألني أين أحفظ الملف</b></span>
+        <input type="checkbox" data-setting="saveAs"><span class="switch"></span>
+      </label>
+    </section>
+  </main>
+
+  <footer id="setupFooter">
+    <div class="error" id="error" hidden></div>
+    <button id="start" class="btn-rec gloss gloss-blue"><span class="dot"></span><span>ابدأ التسجيل</span></button>
+    <div class="shortcuts" id="shortcuts"></div>
+    <button id="editShortcuts" class="link sc-link">تغيير الاختصارات</button>
+  </footer>
+
+  <!-- ============ While recording ============ -->
+  <main id="live" hidden>
+    <div class="live-card">
+      <div class="live-status"><span class="pulse"></span><span id="liveLabel"></span></div>
+      <div class="live-timer" id="liveTimer">00:00</div>
+      <div class="live-info" id="liveInfo"></div>
+      <div class="live-actions">
+        <button id="pauseBtn" class="btn btn-glass">إيقاف مؤقت</button>
+        <button id="stopBtn" class="btn gloss gloss-red">إنهاء وحفظ</button>
+      </div>
+    </div>
+    <p class="stop-hint" id="stopHint"></p>
+    <div class="live-links">
+      <button id="openRecorder" class="link">فتح صفحة التسجيل</button>
+      <button id="liveMicBtn" class="link">ضبط صوت المايك</button>
+    </div>
+  </main>
+
+  <script src="common.js"></script>
+  <script src="popup.js"></script>
+</body>
+</html>
